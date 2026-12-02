@@ -21,9 +21,9 @@ window.EXHIBIT_CONFIG = {
     intro: '',
     fields: [
       { group: '감상문',       label: '테스트1', type: 'long',  hint: '', min: 20, max: 500 },
-      { group: '서답형 퀴즈',  label: '클로드 신기하노', type: 'short', hint: '', min: 1,  max: 60 },
-      { group: '서답형 퀴즈',  label: '세상 많이 변했다', type: 'short', hint: '', min: 1,  max: 60 },
-      { group: '서답형 퀴즈',  label: '공부 안하면 인생 피곤해지겠네', type: 'short', hint: '', min: 1,  max: 60 }
+      { group: '서답형 퀴즈',  label: '〈전람회의 그림〉을 작곡한 사람은 누구인가요?', type: 'short', hint: '', min: 1,  max: 60 },
+      { group: '서답형 퀴즈',  label: '작곡가가 세상을 떠난 친구의 그림 전시회를 보고 이 곡을 만들었어요. 그 화가 친구의 이름은 무엇인가요?', type: 'short', hint: '', min: 1,  max: 60 },
+      { group: '서답형 퀴즈',  label: '그림과 그림 사이를 걸어가는 발걸음을 표현한 음악의 이름은 무엇인가요?', type: 'short', hint: '', min: 1,  max: 60 }
     ]
   },
 
