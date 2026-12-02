@@ -21,7 +21,6 @@ window.EXHIBIT_CONFIG = {
     intro: '',
     fields: [
       { group: '감상문',       label: '테스트1', type: 'long',  hint: '', min: 20, max: 500 },
-      { group: '감상문',       label: '테스트2', type: 'long',  hint: '', min: 20, max: 500 },
       { group: '서답형 퀴즈',  label: '클로드 신기하노', type: 'short', hint: '', min: 1,  max: 60 },
       { group: '서답형 퀴즈',  label: '세상 많이 변했다', type: 'short', hint: '', min: 1,  max: 60 },
       { group: '서답형 퀴즈',  label: '공부 안하면 인생 피곤해지겠네', type: 'short', hint: '', min: 1,  max: 60 }
