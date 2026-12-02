@@ -427,7 +427,7 @@ function renderStamps() {
   const box = document.getElementById('slots'); box.innerHTML = '';
   for (let i = 1; i <= 10; i++) { const on = seen.has(i), b = el('button', 'slot' + (on ? ' on' : '')); b.type = 'button'; const r = el('div', 'ring'); if (on) { r.appendChild(el('b', null, String(i).padStart(2, '0'))); r.appendChild(document.createTextNode('관람 완료!')) } else r.textContent = String(i).padStart(2, '0'); b.appendChild(r); b.appendChild(el('span', null, ROOMS[i].t)); b.onclick = () => { if (me) { target = PICS[i].front.clone(); document.getElementById('stamps').hidden = true } }; box.appendChild(b) }
   const d = document.getElementById('stDone'); d.innerHTML = '';
-  if (seen.size >= 10) { const qb = el('button', 'qz-main', '🎵 그림 맞히기 퀴즈'); qb.type = 'button'; qb.onclick = () => { document.getElementById('stamps').hidden = true; quizInvite() }; d.appendChild(qb); if (store.get('pae-cert', null)) { const cb2 = el('button', 'qz-ghost', '📜 감상 확인증'); cb2.type = 'button'; cb2.onclick = () => { document.getElementById('stamps').hidden = true; showCert() }; d.appendChild(cb2) } d.appendChild(el('b', null, '완주! 전람회의 그림 산책을 마쳤어요')); d.appendChild(el('span', null, new Date(store.get('pae-done', Date.now())).toLocaleDateString('ko-KR') + ' · ' + (myName || nickOf(myA, myB)))); if (CFG.video && CFG.video.url) { const a = el('a', null, '음플릭스 영상에 감상평 남기러 가기 ↗'); a.href = CFG.video.url; a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'font-weight:700;color:#e30613'; d.appendChild(a) } }
+  if (seen.size >= 10) { const qb = el('button', 'qz-main', '🎵 그림 맞히기 퀴즈'); qb.type = 'button'; qb.onclick = () => { document.getElementById('stamps').hidden = true; quizInvite() }; d.appendChild(qb); { const wb = typeof WS !== 'undefined' && WS.button('qz-main', () => { document.getElementById('stamps').hidden = true }); if (wb) d.appendChild(wb) } if (store.get('pae-cert', null)) { const cb2 = el('button', 'qz-ghost', '📜 감상 확인증'); cb2.type = 'button'; cb2.onclick = () => { document.getElementById('stamps').hidden = true; showCert() }; d.appendChild(cb2) } d.appendChild(el('b', null, '완주! 전람회의 그림 산책을 마쳤어요')); d.appendChild(el('span', null, new Date(store.get('pae-done', Date.now())).toLocaleDateString('ko-KR') + ' · ' + (myName || nickOf(myA, myB)))); if (CFG.video && CFG.video.url) { const a = el('a', null, '음플릭스 영상에 감상평 남기러 가기 ↗'); a.href = CFG.video.url; a.target = '_blank'; a.rel = 'noopener'; a.style.cssText = 'font-weight:700;color:#e30613'; d.appendChild(a) } }
   else d.appendChild(el('span', null, `앞으로 ${10 - seen.size}점 남았어요`));
   // 처음부터 다시 하기 (화면 안에서 한 번 더 확인)
   const rs = el('button', 'qz-ghost small rs', '처음부터 다시 하기'); rs.type = 'button';
@@ -468,7 +468,7 @@ function showPlaque(i, fresh) {
 }
 
 /* ================= 방명록 ================= */
-const GB = { items: [], byPic: {}, ok: false, cur: 0 }; // 방명록은 쓰지 않아요 (감상평은 음플릭스 영상 댓글로)
+const GB = { items: [], byPic: {}, ok: !!(CFG.guestbookUrl && CFG.wallNotes), cur: 0 }; // 벽 메모판: config.js의 wallNotes가 true일 때만
 const gbEl = document.getElementById('gb'), gbList = document.getElementById('gbList'), gbChips = document.getElementById('gbChips'), gbMsg = document.getElementById('gbMsg');
 const gbText = document.getElementById('gbText'), gbNick = document.getElementById('gbNick'), gbSend = document.getElementById('gbSend'), gbLen = document.getElementById('gbLen');
 let devId = store.get('pae-dev', null); if (!devId) { devId = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('pae-dev', devId) }
@@ -713,7 +713,7 @@ function showResult() {
   const big = el('div', 'qz-big'); big.appendChild(el('b', null, String(sc))); big.appendChild(el('span', null, ' / 10')); qzBody.appendChild(big);
   qzBody.appendChild(el('p', 'qz-sub', msg));
   const ul = el('ul', 'qz-list'); QZ.answers.forEach(a => { const li = el('li', a.ok ? 'ok' : 'no'); li.appendChild(el('span', null, a.ok ? '○' : '✕')); li.appendChild(el('span', null, `${String(a.i).padStart(2, '0')} ${ROOMS[a.i].t}`)); ul.appendChild(li) }); qzBody.appendChild(ul);
-  const row = el('div', 'qz-row'); const cb = el('button', 'qz-main', '📜 감상 확인증 만들기'); cb.type = 'button'; cb.onclick = certForm; row.appendChild(cb);
+  const row = el('div', 'qz-row'); const wsb = typeof WS !== 'undefined' && WS.button('qz-main'); if (wsb) row.appendChild(wsb); const cb = el('button', wsb ? 'qz-ghost' : 'qz-main', '📜 감상 확인증 만들기'); cb.type = 'button'; cb.onclick = certForm; row.appendChild(cb);
   if (CFG.video && CFG.video.url) { const a = el('a', 'qz-ghost', '음플릭스에 감상평 달러 가기 ↗'); a.href = CFG.video.url; a.target = '_blank'; a.rel = 'noopener'; row.appendChild(a) }
   const re = el('button', 'qz-ghost', '다시 도전'); re.type = 'button'; re.onclick = startQuiz; const bk = el('button', 'qz-ghost', '전시실로 돌아가기'); bk.type = 'button'; bk.onclick = closeQuiz; row.append(re, bk); qzBody.appendChild(row);
   QZ.done = true; qzEl.hidden = false

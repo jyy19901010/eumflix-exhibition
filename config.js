@@ -2,8 +2,31 @@
    이 파일만 고치면 돼요. 빈칸('')이나 null이면 그 기능은 꺼진 채로 전시관이 열려요. */
 window.EXHIBIT_CONFIG = {
 
-  /* 1) 방명록: 지금은 쓰지 않아요. 감상평은 음플릭스 영상 댓글로 남겨요. */
+  /* 1) 구글 시트 저장소 주소 (apps-script/Code.gs를 웹 앱으로 배포한 .../exec 주소)
+        이 주소가 있어야 활동지 제출이 켜져요. */
   guestbookUrl: '',
+
+  /* 1-1) 그림 옆 벽 감상평 메모판도 쓸지 (true면 그림마다 메모가 벽에 붙어요) */
+  wallNotes: false,
+
+  /* 1-2) 활동지: 도장 10개를 다 모은 뒤 한 번 써요. 학번·이름은 자동으로 맨 앞에 들어가요.
+          답은 구글 시트 '활동지' 탭에 문항별로 칸이 나뉘어 쌓여요 (다른 학생에게는 안 보여요).
+          - group : 문항 묶음 제목 (같은 제목끼리 묶여서 보여요)
+          - label : 질문 (시트의 열 제목도 이 글자가 돼요. 비워 두면 그 문항은 안 나와요)
+          - type  : 'long' 여러 줄 / 'short' 한 줄
+          - hint  : 입력칸 안에 흐리게 보이는 안내
+          - min   : 최소 글자 수 (0이면 안 써도 제출돼요) / max : 최대 글자 수 */
+  worksheet: {
+    title: '〈전람회의 그림〉 감상 활동지',
+    intro: '',
+    fields: [
+      { group: '감상문',       label: '', type: 'long',  hint: '', min: 20, max: 500 },
+      { group: '감상문',       label: '', type: 'long',  hint: '', min: 20, max: 500 },
+      { group: '서답형 퀴즈',  label: '', type: 'short', hint: '', min: 1,  max: 60 },
+      { group: '서답형 퀴즈',  label: '', type: 'short', hint: '', min: 1,  max: 60 },
+      { group: '서답형 퀴즈',  label: '', type: 'short', hint: '', min: 1,  max: 60 }
+    ]
+  },
 
   /* 2) 함께 관람(다른 학교 친구들 아바타 보이기): Firebase 웹 앱 설정 값
         예) { apiKey:'...', authDomain:'...', databaseURL:'https://...firebasedatabase.app', projectId:'...', appId:'...' } */
