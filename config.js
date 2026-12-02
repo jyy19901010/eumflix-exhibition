@@ -4,7 +4,7 @@ window.EXHIBIT_CONFIG = {
 
   /* 1) 구글 시트 저장소 주소 (apps-script/Code.gs를 웹 앱으로 배포한 .../exec 주소)
         이 주소가 있어야 활동지 제출이 켜져요. */
-  guestbookUrl: '',
+  guestbookUrl: 'https://script.google.com/macros/s/AKfycbxf3jreOOF3g1_N5ytrH-KBPSRbfkmEcRP6eDfOS2ZarK1TTpLzvw3Gsy-dZWoRhWYwBQ/exec',
 
   /* 1-1) 그림 옆 벽 감상평 메모판도 쓸지 (true면 그림마다 메모가 벽에 붙어요) */
   wallNotes: false,
