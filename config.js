@@ -20,11 +20,11 @@ window.EXHIBIT_CONFIG = {
     title: '〈전람회의 그림〉 감상 활동지',
     intro: '',
     fields: [
-      { group: '감상문',       label: '', type: 'long',  hint: '', min: 20, max: 500 },
-      { group: '감상문',       label: '', type: 'long',  hint: '', min: 20, max: 500 },
-      { group: '서답형 퀴즈',  label: '', type: 'short', hint: '', min: 1,  max: 60 },
-      { group: '서답형 퀴즈',  label: '', type: 'short', hint: '', min: 1,  max: 60 },
-      { group: '서답형 퀴즈',  label: '', type: 'short', hint: '', min: 1,  max: 60 }
+      { group: '감상문',       label: '[테스트] 감상문 문항 1', type: 'long',  hint: '', min: 20, max: 500 },
+      { group: '감상문',       label: '[테스트] 감상문 문항 2', type: 'long',  hint: '', min: 20, max: 500 },
+      { group: '서답형 퀴즈',  label: '[테스트] 서답형 1', type: 'short', hint: '', min: 1,  max: 60 },
+      { group: '서답형 퀴즈',  label: '[테스트] 서답형 2', type: 'short', hint: '', min: 1,  max: 60 },
+      { group: '서답형 퀴즈',  label: '[테스트] 서답형 3', type: 'short', hint: '', min: 1,  max: 60 }
     ]
   },
 
