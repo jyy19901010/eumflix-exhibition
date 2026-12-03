@@ -29,7 +29,13 @@ window.EXHIBIT_CONFIG = {
 
   /* 2) 함께 관람(다른 학교 친구들 아바타 보이기): Firebase 웹 앱 설정 값
         예) { apiKey:'...', authDomain:'...', databaseURL:'https://...firebasedatabase.app', projectId:'...', appId:'...' } */
-  firebase: null,
+  firebase: {
+    apiKey: 'AIzaSyAlPzzYbC_ZblB5r6v4g5vuNquqd_W3AVQ',
+    authDomain: 'eumflix-exhibition-jyy.firebaseapp.com',
+    databaseURL: 'https://eumflix-exhibition-jyy-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'eumflix-exhibition-jyy',
+    appId: '1:580232717427:web:06eab844dcbe584dffb606'
+  },
 
   /* 3) 음플릭스 〈전람회의 그림〉 영상과 곡별 시작 시간(초)
         시간을 모르면 0으로 두면 영상 처음부터 열려요. */
